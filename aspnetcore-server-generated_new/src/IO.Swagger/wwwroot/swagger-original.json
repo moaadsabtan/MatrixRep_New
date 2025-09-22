@@ -1,0 +1,346 @@
+{
+  "openapi" : "3.0.3",
+  "info" : {
+    "title" : "DNA Project - Math API",
+    "description" : "Simple arithmetic API that performs add / subtract / multiply / divide on two numeric values.\nRequires a custom header `X-ArithmeticOp-ID` and JWT Bearer authentication.\n",
+    "contact" : {
+      "name" : "DCI Exercise",
+      "email" : "moaadsabtan@gmail.com"
+    },
+    "version" : "1.0.0"
+  },
+  "servers" : [ {
+    "url" : "http://localhost:5000",
+    "description" : "Local development server"
+  }, {
+    "url" : "http://api:80",
+    "description" : "Docker / compose internal network"
+  } ],
+  "tags" : [ {
+    "name" : "Math",
+    "description" : "Arithmetic operations"
+  } ],
+  "paths" : {
+    "/api/math" : {
+      "post" : {
+        "tags" : [ "Math" ],
+        "summary" : "Execute arithmetic operation",
+        "description" : "Perform the chosen arithmetic operation on two numeric values (x and y).\nHeader `X-ArithmeticOp-ID` is required for request tracking.\nJWT Bearer authentication is required.\n",
+        "operationId" : "calculateMath",
+        "parameters" : [ {
+          "name" : "X-ArithmeticOp-ID",
+          "in" : "header",
+          "description" : "Unique request identifier for the arithmetic operation (required)",
+          "required" : true,
+          "style" : "simple",
+          "explode" : false,
+          "schema" : {
+            "type" : "string",
+            "example" : "op-123456"
+          }
+        } ],
+        "requestBody" : {
+          "description" : "Arithmetic request payload",
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/MathRequest"
+              },
+              "examples" : {
+                "addExample" : {
+                  "summary" : "add 10 + 5",
+                  "value" : {
+                    "operation" : "add",
+                    "x" : 10,
+                    "y" : 5
+                  }
+                }
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "Successful calculation",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MathResponse"
+                },
+                "examples" : {
+                  "successExample" : {
+                    "summary" : "Example response (cache miss)",
+                    "value" : {
+                      "requestId" : "e7b8f6d2-6a2f-4a6c-a1b3-1234567890ab",
+                      "operation" : "add",
+                      "x" : 10,
+                      "y" : 5,
+                      "result" : 15,
+                      "cached" : false,
+                      "meta" : {
+                        "description" : "Adds x and y"
+                      },
+                      "timestamp" : "2025-09-21T08:00:00Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Bad Request - invalid input (e.g., division by zero)",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                },
+                "examples" : {
+                  "divZero" : {
+                    "summary" : "Division by zero",
+                    "value" : {
+                      "code" : 400,
+                      "message" : "Division by zero is not allowed",
+                      "details" : {
+                        "field" : "y",
+                        "problem" : "cannot be zero for divide operation"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Unauthorized - missing/invalid JWT",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                },
+                "examples" : {
+                  "noAuth" : {
+                    "value" : {
+                      "code" : 401,
+                      "message" : "Unauthorized - invalid or missing JWT"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500" : {
+            "description" : "Internal Server Error",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                },
+                "examples" : {
+                  "serverErr" : {
+                    "value" : {
+                      "code" : 500,
+                      "message" : "Internal server error"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      }
+    }
+  },
+  "components" : {
+    "schemas" : {
+      "MathRequest" : {
+        "required" : [ "operation", "x", "y" ],
+        "type" : "object",
+        "properties" : {
+          "operation" : {
+            "type" : "string",
+            "description" : "Operation to perform",
+            "example" : "add",
+            "enum" : [ "add", "subtract", "multiply", "divide" ]
+          },
+          "x" : {
+            "type" : "number",
+            "format" : "double",
+            "example" : 12.5
+          },
+          "y" : {
+            "type" : "number",
+            "format" : "double",
+            "example" : 3
+          }
+        },
+        "description" : "Request schema for arithmetic operation"
+      },
+      "MathResponse" : {
+        "required" : [ "cached", "operation", "requestId", "timestamp", "x", "y" ],
+        "type" : "object",
+        "properties" : {
+          "requestId" : {
+            "type" : "string",
+            "description" : "Unique id for the request",
+            "format" : "uuid"
+          },
+          "operation" : {
+            "type" : "string",
+            "description" : "Operation executed"
+          },
+          "x" : {
+            "type" : "number",
+            "format" : "double"
+          },
+          "y" : {
+            "type" : "number",
+            "format" : "double"
+          },
+          "result" : {
+            "type" : "number",
+            "description" : "Computation result (absent/null when error)",
+            "format" : "double"
+          },
+          "cached" : {
+            "type" : "boolean",
+            "description" : "true if response served from cache"
+          },
+          "meta" : {
+            "$ref" : "#/components/schemas/MathResponse_meta"
+          },
+          "timestamp" : {
+            "type" : "string",
+            "description" : "ISO8601 timestamp of response",
+            "format" : "date-time"
+          }
+        },
+        "description" : "Response when calculation succeeds",
+        "example" : {
+          "result" : 1.4658129805029452,
+          "requestId" : "046b6c7f-0b8a-43b9-b35d-6489e6daee91",
+          "meta" : {
+            "description" : "description"
+          },
+          "cached" : true,
+          "x" : 0.8008281904610115,
+          "y" : 6.027456183070403,
+          "operation" : "operation",
+          "timestamp" : "2000-01-23T04:56:07.000+00:00"
+        }
+      },
+      "ErrorResponse" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "details" : {
+            "type" : "object"
+          }
+        }
+      },
+      "MathResponse_meta" : {
+        "type" : "object",
+        "properties" : {
+          "description" : {
+            "type" : "string"
+          }
+        },
+        "description" : "Optional metadata from external service (e.g., Mockoon)",
+        "example" : {
+          "description" : "description"
+        }
+      }
+    },
+    "responses" : {
+      "BadRequest" : {
+        "description" : "Bad Request - invalid input (e.g., division by zero)",
+        "content" : {
+          "application/json" : {
+            "schema" : {
+              "$ref" : "#/components/schemas/ErrorResponse"
+            },
+            "examples" : {
+              "divZero" : {
+                "summary" : "Division by zero",
+                "value" : {
+                  "code" : 400,
+                  "message" : "Division by zero is not allowed",
+                  "details" : {
+                    "field" : "y",
+                    "problem" : "cannot be zero for divide operation"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Unauthorized" : {
+        "description" : "Unauthorized - missing/invalid JWT",
+        "content" : {
+          "application/json" : {
+            "schema" : {
+              "$ref" : "#/components/schemas/ErrorResponse"
+            },
+            "examples" : {
+              "noAuth" : {
+                "value" : {
+                  "code" : 401,
+                  "message" : "Unauthorized - invalid or missing JWT"
+                }
+              }
+            }
+          }
+        }
+      },
+      "InternalError" : {
+        "description" : "Internal Server Error",
+        "content" : {
+          "application/json" : {
+            "schema" : {
+              "$ref" : "#/components/schemas/ErrorResponse"
+            },
+            "examples" : {
+              "serverErr" : {
+                "value" : {
+                  "code" : 500,
+                  "message" : "Internal server error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "parameters" : {
+      "X-ArithmeticOp-ID" : {
+        "name" : "X-ArithmeticOp-ID",
+        "in" : "header",
+        "description" : "Unique request identifier for the arithmetic operation (required)",
+        "required" : true,
+        "style" : "simple",
+        "explode" : false,
+        "schema" : {
+          "type" : "string",
+          "example" : "op-123456"
+        }
+      }
+    },
+    "securitySchemes" : {
+      "bearerAuth" : {
+        "type" : "http",
+        "description" : "JWT Bearer authorization. Use: \"Authorization: Bearer {token}\"",
+        "scheme" : "bearer",
+        "bearerFormat" : "JWT"
+      }
+    }
+  }
+}

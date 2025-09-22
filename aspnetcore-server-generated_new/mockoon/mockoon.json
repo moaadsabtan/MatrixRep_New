@@ -1,0 +1,199 @@
+{
+    "uuid": "8b7fe792-a853-4e20-aaed-abc519061713",
+    "lastMigration": 33,
+    "name": "Mockoon",
+    "endpointPrefix": "",
+    "latency": 0,
+    "port": 3000,
+    "hostname": "",
+    "folders": [],
+    "routes": [
+        {
+            "uuid": "d5a22774-6ba4-488e-b873-fdb104e7e4d0",
+            "type": "http",
+            "documentation": "",
+            "method": "get",
+            "endpoint": "api/meta/add",
+            "responses": [
+                {
+                    "uuid": "11255a00-edc1-4096-9c96-48a651eee160",
+                    "body": "{\r\n  \"description\": \"Adds two numbers\"\r\n}",
+                    "latency": 0,
+                    "statusCode": 200,
+                    "label": "",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
+        },
+        {
+            "uuid": "3a23f6e8-bda9-412e-85f8-7ed866a44e34",
+            "type": "http",
+            "documentation": "",
+            "method": "get",
+            "endpoint": "api/meta/subtract",
+            "responses": [
+                {
+                    "uuid": "c75d2f99-bc8a-4c84-a948-941d92b2473c",
+                    "body": "{\r\n  \"description\": \"subtract two numbers\"\r\n}",
+                    "latency": 0,
+                    "statusCode": 200,
+                    "label": "",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
+        },
+        {
+            "uuid": "47babf42-fe47-4f6d-89e1-c3a645a0337b",
+            "type": "http",
+            "documentation": "",
+            "method": "get",
+            "endpoint": "api/meta/multiply",
+            "responses": [
+                {
+                    "uuid": "17f729df-f2cc-4d07-afff-10636c888726",
+                    "body": "{\r\n  \"description\": \"multiply two numbers\"\r\n}",
+                    "latency": 0,
+                    "statusCode": 200,
+                    "label": "",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
+        },
+        {
+            "uuid": "eb07eb30-69a5-4b6a-9724-7d1f81d06575",
+            "type": "http",
+            "documentation": "",
+            "method": "get",
+            "endpoint": "api/meta/divide",
+            "responses": [
+                {
+                    "uuid": "9728951c-2750-40f9-8a75-758744e6e6e4",
+                    "body": "{\r\n  \"description\": \"divide two numbers\"\r\n}",
+                    "latency": 0,
+                    "statusCode": 200,
+                    "label": "",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
+        }
+    ],
+    "rootChildren": [
+        {
+            "type": "route",
+            "uuid": "d5a22774-6ba4-488e-b873-fdb104e7e4d0"
+        },
+        {
+            "type": "route",
+            "uuid": "3a23f6e8-bda9-412e-85f8-7ed866a44e34"
+        },
+        {
+            "type": "route",
+            "uuid": "47babf42-fe47-4f6d-89e1-c3a645a0337b"
+        },
+        {
+            "type": "route",
+            "uuid": "eb07eb30-69a5-4b6a-9724-7d1f81d06575"
+        }
+    ],
+    "proxyMode": false,
+    "proxyHost": "",
+    "proxyRemovePrefix": false,
+    "tlsOptions": {
+        "enabled": false,
+        "type": "CERT",
+        "pfxPath": "",
+        "certPath": "",
+        "keyPath": "",
+        "caPath": "",
+        "passphrase": ""
+    },
+    "cors": true,
+    "headers": [
+        {
+            "key": "Content-Type",
+            "value": "application/json"
+        },
+        {
+            "key": "Access-Control-Allow-Origin",
+            "value": "*"
+        },
+        {
+            "key": "Access-Control-Allow-Methods",
+            "value": "GET,POST,PUT,PATCH,DELETE,HEAD,OPTIONS"
+        },
+        {
+            "key": "Access-Control-Allow-Headers",
+            "value": "Content-Type, Origin, Accept, Authorization, Content-Length, X-Requested-With"
+        }
+    ],
+    "proxyReqHeaders": [
+        {
+            "key": "",
+            "value": ""
+        }
+    ],
+    "proxyResHeaders": [
+        {
+            "key": "",
+            "value": ""
+        }
+    ],
+    "data": [],
+    "callbacks": []
+}

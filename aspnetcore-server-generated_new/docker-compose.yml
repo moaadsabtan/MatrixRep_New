@@ -1,0 +1,44 @@
+# docker-compose.yml
+services:
+  mathapi:
+    build:
+      context: ./src/IO.Swagger
+      dockerfile: Dockerfile
+    image: dci-math-api:local
+    ports:
+      - "5000:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - JwtSettings__SecretKey=YourSuperSecretKeyThatShouldBeAtLeast32CharactersLong!
+      - Kafka__BootstrapServers=kafka:9092
+      - Kafka__Topic=math-operations
+      - Mockoon__BaseUrl=http://mockoon:3000
+    depends_on:
+      - kafka
+      - mockoon
+      - redis
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+
+  kafka:
+    image: bitnami/kafka:latest
+    environment:
+      - KAFKA_CFG_PROCESS_ROLES=broker,controller
+      - KAFKA_CFG_NODE_ID=1                         
+      - KAFKA_CFG_LISTENERS=PLAINTEXT://:9092
+      - KAFKA_CFG_ADVERTISED_LISTENERS=PLAINTEXT://kafka:9092
+      - KAFKA_CFG_CONTROLLER_LISTENER_NAMES=PLAINTEXT
+      - ALLOW_PLAINTEXT_LISTENER=yes
+    ports:
+      - "9092:9092"
+
+  mockoon:
+    image: mockoon/cli:latest
+    command: ["--data", "/data/mockoon.json", "--port", "3000"] 
+    volumes:
+      - ./mockoon:/data
+    ports:
+      - "3000:3000"

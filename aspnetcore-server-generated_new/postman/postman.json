@@ -1,0 +1,134 @@
+{
+  "info": {
+    "name": "Math API Full Tests",
+    "_postman_id": "abcd1234-5678-efgh-9101-ijklmnopqrst",
+    "description": "Collection to test Math API - all scenarios including login",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"test\",\n  \"password\": \"1234\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/login",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "auth", "login"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Extract JWT token from login response and save as environment variable",
+              "var jsonData = pm.response.json();",
+              "pm.environment.set(\"jwt_token\", jsonData.token);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "401 Unauthorized",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"operation\": \"add\",\n  \"x\": 5,\n  \"y\": 3\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/math",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "math"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "200 OK - Cache MISS",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{jwt_token}}" },
+          { "key": "xArithmeticOpID", "value": "xArithmeticOpID" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"operation\": \"multiply\",\n  \"x\": 7,\n  \"y\": 6\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/math",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "math"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "200 OK - Cache HIT",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{jwt_token}}" },
+          { "key": "xArithmeticOpID", "value": "xArithmeticOpID" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"operation\": \"add\",\n  \"x\": 5,\n  \"y\": 3\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/math",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "math"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "400 Division by Zero",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{jwt_token}}" },
+          { "key": "xArithmeticOpID", "value": "xArithmeticOpID" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"operation\": \"divide\",\n  \"x\": 10,\n  \"y\": 0\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/math",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "math"]
+        }
+      },
+      "response": []
+    }
+  ]
+}

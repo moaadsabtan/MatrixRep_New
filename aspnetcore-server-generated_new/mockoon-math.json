@@ -1,0 +1,81 @@
+{
+  "uuid": "a92802ef-556c-4deb-af1f-59ee617e5599",
+  "lastMigration": 33,
+  "name": "Math Mockoon API",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 3001,
+  "hostname": "0.0.0.0",
+  "routes": [
+    {
+      "uuid": "add-route",
+      "method": "get",
+      "endpoint": "api/meta/add",
+      "responses": [
+        {
+          "uuid": "add-resp",
+          "body": "{\"description\": \"Addition operation: sums x and y\"}",
+          "statusCode": 200,
+          "label": "Addition",
+          "headers": [
+            { "key": "Content-Type", "value": "application/json" }
+          ]
+        }
+      ]
+    },
+    {
+      "uuid": "sub-route",
+      "method": "get",
+      "endpoint": "api/meta/sub",
+      "responses": [
+        {
+          "uuid": "sub-resp",
+          "body": "{\"description\": \"Subtraction operation: subtracts y from x\"}",
+          "statusCode": 200,
+          "label": "Subtraction",
+          "headers": [
+            { "key": "Content-Type", "value": "application/json" }
+          ]
+        }
+      ]
+    },
+    {
+      "uuid": "mul-route",
+      "method": "get",
+      "endpoint": "api/meta/mul",
+      "responses": [
+        {
+          "uuid": "mul-resp",
+          "body": "{\"description\": \"Multiplication operation: multiplies x and y\"}",
+          "statusCode": 200,
+          "label": "Multiplication",
+          "headers": [
+            { "key": "Content-Type", "value": "application/json" }
+          ]
+        }
+      ]
+    },
+    {
+      "uuid": "div-route",
+      "method": "get",
+      "endpoint": "api/meta/div",
+      "responses": [
+        {
+          "uuid": "div-resp",
+          "body": "{\"description\": \"Division operation: divides x by y\"}",
+          "statusCode": 200,
+          "label": "Division",
+          "headers": [
+            { "key": "Content-Type", "value": "application/json" }
+          ]
+        }
+      ]
+    }
+  ],
+  "headers": [
+    { "key": "Content-Type", "value": "application/json" },
+    { "key": "Access-Control-Allow-Origin", "value": "*" }
+  ],
+  "cors": true,
+  "proxyMode": false
+}
